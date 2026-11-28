@@ -1,0 +1,1 @@
+'use client';import {useEffect,useState} from 'react';export function useScrollProgress(){const[p,setP]=useState(0);useEffect(()=>{const f=()=>setP(window.scrollY/Math.max(1,document.documentElement.scrollHeight-window.innerHeight));window.addEventListener('scroll',f,{passive:true});f();return()=>window.removeEventListener('scroll',f)},[]);return p}

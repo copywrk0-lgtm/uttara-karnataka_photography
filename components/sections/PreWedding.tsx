@@ -1,0 +1,2 @@
+import SectionKicker from '@/components/ui/SectionKicker';import Video from '@/components/ui/Video'
+export default function PreWedding(){return <section className="pre section-dark"><div className="pre-copy"><SectionKicker>05 / BEFORE THE VOWS</SectionKicker><h2>Before<br/>the <em>vows.</em></h2><p>Pre-wedding stories, films and photographs made to feel like you.</p></div><div className="pre-video"><Video src="/media/vertical-story.mp4" poster="/media/couple-3.jpg"/></div><div className="pre-video-wide"><Video src="/media/prewedding.mp4" wide/></div></section>}

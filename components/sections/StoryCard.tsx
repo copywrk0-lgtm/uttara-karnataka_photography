@@ -1,0 +1,1 @@
+import Link from 'next/link';import Image from 'next/image';import type {Story} from '@/types/site';export default function StoryCard({story}:{story:Story}){return <Link className="story-card" href={`/stories/${story.slug}`}><Image src={story.cover} alt={story.title} width={900} height={1100}/><span>{story.title}</span></Link>}

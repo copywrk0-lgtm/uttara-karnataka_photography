@@ -1,0 +1,2 @@
+import {ArrowDown} from 'lucide-react';import Video from '@/components/ui/Video'
+export default function Hero(){return <section id="top" className="hero"><Video src="/media/prewedding.mp4" poster="/media/couple-4.jpg"/><div className="hero-wash"/><div className="hero-copy"><p className="eyebrow">UTTARA KARNATAKA · PHOTOGRAPHY & FILMS</p><h1>Stories,<br/><em>worth remembering.</em></h1><p className="hero-sub">Weddings · Pre-Weddings · Portraits</p></div><a className="scroll" href="#intro"><span>SCROLL TO ENTER</span><ArrowDown size={16}/></a></section>}

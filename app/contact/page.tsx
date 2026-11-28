@@ -1,0 +1,1 @@
+import Link from 'next/link';export default function ContactPage(){return <main className="simple-page"><Link href="/">← Home</Link><p className="kicker">CONTACT</p><h1>Let's make something worth remembering.</h1><a className="submit" href="https://wa.me/918660883238">MESSAGE ON WHATSAPP ↗</a></main>}

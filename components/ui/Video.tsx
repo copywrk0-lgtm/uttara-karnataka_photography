@@ -1,0 +1,1 @@
+export default function Video({src,poster,wide=false}:{src:string;poster?:string;wide?:boolean}){return <video className={wide?'video video-wide':'video'} autoPlay muted loop playsInline poster={poster}><source src={src} type="video/mp4"/></video>}

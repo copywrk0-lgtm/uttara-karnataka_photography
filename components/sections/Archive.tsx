@@ -1,0 +1,2 @@
+import Link from 'next/link';import {editorial} from '@/data/site';import SectionKicker from '@/components/ui/SectionKicker'
+export default function Archive(){return <section className="archive section-dark"><SectionKicker>08 / SELECTED WORK</SectionKicker><div className="archive-list">{editorial.slice(7).map((x,i)=><Link href="/work" key={x.src}><span>0{i+8}</span><strong>{i===0?'Weddings & celebrations':'Editorial portraits'}</strong><small>VIEW PROJECT ↗</small></Link>)}</div></section>}

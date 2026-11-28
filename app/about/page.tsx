@@ -1,0 +1,1 @@
+import Link from 'next/link';export default function AboutPage(){return <main className="simple-page"><Link href="/">← Home</Link><p className="kicker">ABOUT</p><h1>Honest storytelling through our lens.</h1><p>Uttara Karnataka Photography documents weddings, portraits and pre-weddings with an editorial eye and a warm, human approach.</p></main>}

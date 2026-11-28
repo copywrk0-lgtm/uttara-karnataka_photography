@@ -1,0 +1,3 @@
+'use client'
+import {Menu,X} from 'lucide-react';import {useState} from 'react';import {nav} from '@/data/site';import Link from 'next/link'
+export default function Header(){const[open,setOpen]=useState(false);return <><header className="nav"><Link className="brand" href="/">UK<span>P</span></Link><nav className="nav-desktop">{nav.map(x=><Link key={x.href} href={x.href}>{x.label}</Link>)}</nav><button className="menu-btn" onClick={()=>setOpen(!open)} aria-label="Open menu">{open?<X size={20}/>:<Menu size={20}/>}</button></header>{open&&<div className="mobile-menu">{nav.map(x=><Link key={x.href} href={x.href} onClick={()=>setOpen(false)}>{x.label}</Link>)}</div>}</>}

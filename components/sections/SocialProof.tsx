@@ -1,0 +1,1 @@
+export default function SocialProof(){return <section className="social-proof section-cream"><p>WEDDINGS · PORTRAITS · FILMS</p><h2>For people who want to <em>feel</em> the photograph.</h2></section>}

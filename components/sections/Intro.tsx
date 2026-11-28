@@ -1,0 +1,2 @@
+import Reveal from '@/components/ui/Reveal';import SectionKicker from '@/components/ui/SectionKicker'
+export default function Intro(){return <section id="intro" className="statement section-dark"><Reveal><SectionKicker>01 / THE PHILOSOPHY</SectionKicker><h2>We don't just<br/>photograph <em>moments.</em></h2></Reveal><Reveal className="statement-second"><h2>We keep <em>them.</em></h2></Reveal></section>}
