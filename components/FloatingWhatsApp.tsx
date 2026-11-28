@@ -1,0 +1,2 @@
+import {MessageCircle} from 'lucide-react';import {waUrl} from '@/lib/utils'
+export default function FloatingWhatsApp(){return <a className="wa-float" href={waUrl("Hi Uttara Karnataka Photography! I'd like to enquire about a shoot.")} target="_blank" rel="noreferrer" aria-label="Chat with Uttara Karnataka Photography on WhatsApp"><MessageCircle size={20}/><span>WHATSAPP</span></a>}
