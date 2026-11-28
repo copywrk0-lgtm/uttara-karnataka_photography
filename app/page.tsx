@@ -46,8 +46,8 @@ export default function Home(){
 
   <section id="portraits" className="portrait-new">
    <div className="section-index">04 / PORTRAITS</div>
-   <div className="portrait-head"><h2>PEOPLE<br/><i>in frame.</i></h2><p>Editorial portraits for couples, families and the people behind the celebration.</p></div>
-   <div className="masonry">{editorial.slice(0,7).map((x,i)=><figure key={x.src} className={`masonry-${i+1}`}><img src={x.src} alt={x.alt}/><figcaption>0{i+1} / 07</figcaption></figure>)}</div>
+   <div className="portrait-head"><h2>PEOPLE<br/><i>in frame.</i></h2><div className="portrait-note"><p>Seven frames. One story. A quiet portrait series built around light, texture, movement and the people inside the moment.</p><span>PORTRAIT SERIES / 01—07</span></div></div>
+   <div className="masonry portrait-gallery">{editorial.slice(0,7).map((x,i)=><figure key={x.src} className={`masonry-${i+1}`}><div className="portrait-image-wrap"><img src={x.src} alt={x.alt}/><span className="portrait-number">0{i+1}</span></div><figcaption>{['THE ARRIVAL','A QUIET FRAME','BETWEEN MOMENTS','COLOUR / LIGHT','THE DETAIL','AFTER THE CEREMONY','STAY A LITTLE LONGER'][i]}</figcaption></figure>)}</div>
   </section>
 
   <section className="film-new photo-motion">
