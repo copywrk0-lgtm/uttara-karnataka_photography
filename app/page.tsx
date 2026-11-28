@@ -10,6 +10,16 @@ export default function Home(){
   <header className="new-nav">
    <Link href="/" className="new-logo">UKP<span>®</span></Link>
    <nav><a href="#stories">Stories</a><a href="#approach">Approach</a><a href="#portraits">Portraits</a><a href="#contact">Enquire</a></nav>
+   <details className="mobile-menu">
+    <summary aria-label="Open navigation">MENU</summary>
+    <div className="mobile-menu-panel">
+      <a href="#stories">Stories <ArrowUpRight size={14}/></a>
+      <a href="#approach">Approach <ArrowUpRight size={14}/></a>
+      <a href="#portraits">Portraits <ArrowUpRight size={14}/></a>
+      <a href="#contact">Enquire <ArrowUpRight size={14}/></a>
+      <a href={wa} target="_blank" rel="noreferrer">WhatsApp <MessageCircle size={14}/></a>
+    </div>
+   </details>
    <a className="nav-book" href={wa} target="_blank" rel="noreferrer">BOOK A DATE <ArrowUpRight size={14}/></a>
   </header>
 
