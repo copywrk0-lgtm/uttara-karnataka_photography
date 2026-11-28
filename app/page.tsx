@@ -42,7 +42,7 @@ export default function Home(){
 
   <section className="film-new">
    <div className="film-copy"><div className="section-index">05 / MOVING IMAGE</div><h2>YOUR DAY,<br/><i>in motion.</i></h2><p>Photographs hold a second. Films let it breathe.</p><a href={YOUTUBE} target="_blank" rel="noreferrer">WATCH ON YOUTUBE <ArrowUpRight size={16}/></a></div>
-   <div className="film-frame"><video autoPlay muted loop playsInline poster="/media/couple-2.jpg" preload="none"><source src="/media/yash-pavithra.mp4" type="video/mp4"/></video><span>YASH × PAVITHRA / FILM</span></div>
+   <div className="film-frame"><video autoPlay muted loop playsInline poster="/media/editorial-2.jpg" preload="metadata"><source src="/media/prewedding.mp4" type="video/mp4"/></video><span>YASH × PAVITHRA / FILM</span></div>
   </section>
 
   <section className="services-new">
