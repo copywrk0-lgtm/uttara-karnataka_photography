@@ -1,2 +1,66 @@
-import Header from '@/components/Header';import Footer from '@/components/Footer';import FloatingWhatsApp from '@/components/FloatingWhatsApp';import Hero from '@/components/sections/Hero';import Intro from '@/components/sections/Intro';import Story from '@/components/sections/Story';import Details from '@/components/sections/Details';import Editorial from '@/components/sections/Editorial';import Manifesto from '@/components/sections/Manifesto';import PreWedding from '@/components/sections/PreWedding';import Services from '@/components/sections/Services';import Archive from '@/components/sections/Archive';import About from '@/components/sections/About';import Process from '@/components/sections/Process';import Contact from '@/components/sections/Contact'
-export default function Home(){return <main><Header/><FloatingWhatsApp/><Hero/><Intro/><Story/><Details/><Editorial/><Manifesto/><PreWedding/><Services/><Archive/><About/><Process/><Contact/><Footer/></main>}
+import Link from 'next/link'
+import {ArrowDownRight,ArrowUpRight,Instagram,MessageCircle,Phone} from 'lucide-react'
+import {couple,editorial} from '@/data/site'
+import {INSTAGRAM,CONTACT_PHONE,YOUTUBE} from '@/lib/constants'
+
+const wa=`https://wa.me/${CONTACT_PHONE}?text=${encodeURIComponent("Hi Uttara Karnataka Photography! I'd like to enquire about a shoot.")}`
+
+export default function Home(){
+ return <main className="new-site">
+  <header className="new-nav">
+   <Link href="/" className="new-logo">UKP<span>®</span></Link>
+   <nav><a href="#stories">Stories</a><a href="#approach">Approach</a><a href="#portraits">Portraits</a><a href="#contact">Enquire</a></nav>
+   <a className="nav-book" href={wa} target="_blank" rel="noreferrer">BOOK A DATE <ArrowUpRight size={14}/></a>
+  </header>
+
+  <section className="new-hero">
+   <div className="hero-meta"><span>01 — 04</span><span>UTTARA KARNATAKA<br/>INDIA · WORLDWIDE</span></div>
+   <div className="hero-title"><p>WEDDING<br/>PHOTOGRAPHY</p><h1>stories<br/><i>with soul.</i></h1></div>
+   <div className="hero-media"><video autoPlay muted loop playsInline poster="/media/couple-4.jpg" preload="metadata"><source src="/media/prewedding.mp4" type="video/mp4"/></video><div className="hero-media-label">PLAYING / PRE-WEDDING REEL</div></div>
+   <a href="#stories" className="hero-scroll">SCROLL <ArrowDownRight size={18}/></a>
+  </section>
+
+  <div className="ticker"><div>WEDDINGS · PRE-WEDDINGS · PORTRAITS · FILMS · KARNATAKA · INDIA ·</div><div>WEDDINGS · PRE-WEDDINGS · PORTRAITS · FILMS · KARNATAKA · INDIA ·</div></div>
+
+  <section id="stories" className="feature-story">
+   <div className="section-index">02 / FEATURED STORY</div>
+   <div className="feature-intro"><h2>Yash <i>×</i><br/>Pavithra</h2><p>A wedding story built from the moments nobody plans. The glances, the noise, the quiet, the people.</p><Link href="/stories/yash-pavithra">VIEW FULL STORY <ArrowUpRight size={16}/></Link></div>
+   <div className="feature-images"><img className="fi-main" src={couple[0].src} alt="Yash and Pavithra wedding portrait"/><img className="fi-small" src={couple[3].src} alt="Yash and Pavithra candid wedding moment"/></div>
+   <div className="feature-caption">YASH × PAVITHRA / KARNATAKA / WEDDING</div>
+  </section>
+
+  <section id="approach" className="manifest-new">
+   <div className="section-index">03 / OUR APPROACH</div>
+   <div className="manifest-copy"><p>Less posing.<br/><i>More living.</i></p><div><p>We photograph people as they actually are — not a collection of perfect poses. The result is a gallery that feels like your day, not somebody else's.</p><a href="#contact">WHY THIS MATTERS <ArrowUpRight size={15}/></a></div></div>
+  </section>
+
+  <section id="portraits" className="portrait-new">
+   <div className="section-index">04 / PORTRAITS</div>
+   <div className="portrait-head"><h2>PEOPLE<br/><i>in frame.</i></h2><p>Editorial portraits for couples, families and the people behind the celebration.</p></div>
+   <div className="masonry">{editorial.slice(0,7).map((x,i)=><figure key={x.src} className={`masonry-${i+1}`}><img src={x.src} alt={x.alt}/><figcaption>0{i+1} / 07</figcaption></figure>)}</div>
+  </section>
+
+  <section className="film-new">
+   <div className="film-copy"><div className="section-index">05 / MOVING IMAGE</div><h2>YOUR DAY,<br/><i>in motion.</i></h2><p>Photographs hold a second. Films let it breathe.</p><a href={YOUTUBE} target="_blank" rel="noreferrer">WATCH ON YOUTUBE <ArrowUpRight size={16}/></a></div>
+   <div className="film-frame"><video autoPlay muted loop playsInline poster="/media/couple-2.jpg" preload="none"><source src="/media/yash-pavithra.mp4" type="video/mp4"/></video><span>YASH × PAVITHRA / FILM</span></div>
+  </section>
+
+  <section className="services-new">
+   <div className="section-index">06 / WHAT WE DO</div>
+   <div className="services-title"><h2>THE<br/><i>experience.</i></h2><p>From the first conversation to the final gallery, everything is built around your story.</p></div>
+   <div className="service-lines"><div><b>01</b><h3>Weddings</h3><span>FULL DAY / INTIMATE / DESTINATION</span></div><div><b>02</b><h3>Pre-Weddings</h3><span>EDITORIAL / CINEMATIC / NATURAL</span></div><div><b>03</b><h3>Portraits</h3><span>COUPLES / FAMILIES / EDITORIAL</span></div><div><b>04</b><h3>Films</h3><span>WEDDING / PRE-WEDDING / REELS</span></div></div>
+  </section>
+
+  <section className="about-new">
+   <div className="about-image"><img src="/media/logo.jpg" alt="Uttara Karnataka Photography"/></div>
+   <div><div className="section-index">07 / ABOUT UKP</div><h2>NOT A STUDIO.<br/><i>A STORYTELLER.</i></h2><p>Uttara Karnataka Photography is about honest frames, warm people and the details that make a celebration yours. Based in Karnataka and available wherever the story takes us.</p><div className="about-facts"><span><b>3.9K+</b>INSTAGRAM COMMUNITY</span><span><b>384+</b>STORIES SHARED</span></div></div>
+  </section>
+
+  <section id="contact" className="contact-new">
+   <div className="section-index">08 / LET'S MAKE SOMETHING</div>
+   <div className="contact-grid"><div><h2>Have a date<br/><i>in mind?</i></h2><p>Tell us what you're planning. We'll take it from there.</p></div><div className="contact-actions"><a className="big-contact" href={wa} target="_blank" rel="noreferrer"><span>START ON WHATSAPP</span><MessageCircle size={26}/></a><a href={`tel:+${CONTACT_PHONE}`}><Phone size={15}/> +91 86608 83238</a><a href={INSTAGRAM} target="_blank" rel="noreferrer"><Instagram size={15}/> INSTAGRAM</a></div></div>
+  </section>
+
+  <footer className="new-footer"><div className="footer-brand">UKP<small>UTTARA KARNATAKA PHOTOGRAPHY</small></div><div>WEDDINGS · PRE-WEDDINGS · PORTRAITS · FILMS</div><div>© {new Date().getFullYear()} / KARNATAKA, INDIA</div></footer>
+ </main>
+}
