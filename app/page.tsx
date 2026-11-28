@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import {ArrowDownRight,ArrowUpRight,Instagram,MessageCircle,Phone} from 'lucide-react'
 import {couple,editorial} from '@/data/site'
-import {INSTAGRAM,CONTACT_PHONE,YOUTUBE} from '@/lib/constants'
+import {INSTAGRAM,CONTACT_PHONE} from '@/lib/constants'
 
 const wa=`https://wa.me/${CONTACT_PHONE}?text=${encodeURIComponent("Hi Uttara Karnataka Photography! I'd like to enquire about a shoot.")}`
 
@@ -16,11 +16,11 @@ export default function Home(){
   <section className="new-hero">
    <div className="hero-meta"><span>01 — 04</span><span>UTTARA KARNATAKA<br/>INDIA · WORLDWIDE</span></div>
    <div className="hero-title"><p>WEDDING<br/>PHOTOGRAPHY</p><h1>stories<br/><i>with soul.</i></h1></div>
-   <div className="hero-media"><img src="/media/couple-4.jpg" alt="Wedding couple photographed by Uttara Karnataka Photography" /><div className="hero-media-label">YASH × PAVITHRA / KARNATAKA</div></div>
+   <div className="hero-media"><img src="/media/couple-4.jpg" alt="Couple photographed outdoors by Uttara Karnataka Photography" /><div className="hero-media-label">YASH × PAVITHRA / KARNATAKA</div></div>
    <a href="#stories" className="hero-scroll">SCROLL <ArrowDownRight size={18}/></a>
   </section>
 
-  <div className="ticker"><div>WEDDINGS · PRE-WEDDINGS · PORTRAITS · FILMS · KARNATAKA · INDIA ·</div><div>WEDDINGS · PRE-WEDDINGS · PORTRAITS · FILMS · KARNATAKA · INDIA ·</div></div>
+  <div className="ticker"><div>WEDDINGS · PRE-WEDDINGS · PORTRAITS · KARNATAKA · INDIA · WORLDWIDE ·</div><div>WEDDINGS · PRE-WEDDINGS · PORTRAITS · KARNATAKA · INDIA · WORLDWIDE ·</div></div>
 
   <section id="stories" className="feature-story">
    <div className="section-index">02 / FEATURED STORY</div>
@@ -40,15 +40,15 @@ export default function Home(){
    <div className="masonry">{editorial.slice(0,7).map((x,i)=><figure key={x.src} className={`masonry-${i+1}`}><img src={x.src} alt={x.alt}/><figcaption>0{i+1} / 07</figcaption></figure>)}</div>
   </section>
 
-  <section className="film-new">
-   <div className="film-copy"><div className="section-index">05 / MOVING IMAGE</div><h2>YOUR DAY,<br/><i>in motion.</i></h2><p>Photographs hold a second. Films let it breathe.</p><a href={YOUTUBE} target="_blank" rel="noreferrer">WATCH ON YOUTUBE <ArrowUpRight size={16}/></a></div>
-   <div className="film-frame"><video autoPlay muted loop playsInline poster="/media/editorial-2.jpg" preload="metadata"><source src="/media/prewedding.mp4" type="video/mp4"/></video><span>YASH × PAVITHRA / FILM</span></div>
+  <section className="film-new photo-motion">
+   <div className="film-copy"><div className="section-index">05 / MOMENTS IN FRAME</div><h2>YOUR DAY,<br/><i>held still.</i></h2><p>Every celebration has a rhythm. We build the story from photographs that let you feel it again.</p><a href="/work">EXPLORE THE ARCHIVE <ArrowUpRight size={16}/></a></div>
+   <div className="film-frame"><img src="/media/couple-5.jpg" alt="Candid wedding moment captured in Karnataka"/><span>UKP / WEDDING STORY</span></div>
   </section>
 
   <section className="services-new">
    <div className="section-index">06 / WHAT WE DO</div>
    <div className="services-title"><h2>THE<br/><i>experience.</i></h2><p>From the first conversation to the final gallery, everything is built around your story.</p></div>
-   <div className="service-lines"><div><b>01</b><h3>Weddings</h3><span>FULL DAY / INTIMATE / DESTINATION</span></div><div><b>02</b><h3>Pre-Weddings</h3><span>EDITORIAL / CINEMATIC / NATURAL</span></div><div><b>03</b><h3>Portraits</h3><span>COUPLES / FAMILIES / EDITORIAL</span></div><div><b>04</b><h3>Films</h3><span>WEDDING / PRE-WEDDING / REELS</span></div></div>
+   <div className="service-lines"><div><b>01</b><h3>Weddings</h3><span>FULL DAY / INTIMATE / DESTINATION</span></div><div><b>02</b><h3>Pre-Weddings</h3><span>EDITORIAL / NATURAL / STORY-LED</span></div><div><b>03</b><h3>Portraits</h3><span>COUPLES / FAMILIES / EDITORIAL</span></div></div>
   </section>
 
   <section className="about-new">
@@ -61,6 +61,6 @@ export default function Home(){
    <div className="contact-grid"><div><h2>Have a date<br/><i>in mind?</i></h2><p>Tell us what you're planning. We'll take it from there.</p></div><div className="contact-actions"><a className="big-contact" href={wa} target="_blank" rel="noreferrer"><span>START ON WHATSAPP</span><MessageCircle size={26}/></a><a href={`tel:+${CONTACT_PHONE}`}><Phone size={15}/> +91 86608 83238</a><a href={INSTAGRAM} target="_blank" rel="noreferrer"><Instagram size={15}/> INSTAGRAM</a></div></div>
   </section>
 
-  <footer className="new-footer"><div className="footer-brand">UKP<small>UTTARA KARNATAKA PHOTOGRAPHY</small></div><div>WEDDINGS · PRE-WEDDINGS · PORTRAITS · FILMS</div><div>© {new Date().getFullYear()} / KARNATAKA, INDIA</div></footer>
+  <footer className="new-footer"><div className="footer-brand">UKP<small>UTTARA KARNATAKA PHOTOGRAPHY</small></div><div>WEDDINGS · PRE-WEDDINGS · PORTRAITS</div><div>© {new Date().getFullYear()} / KARNATAKA, INDIA</div></footer>
  </main>
 }
