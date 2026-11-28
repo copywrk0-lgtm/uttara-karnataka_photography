@@ -16,7 +16,7 @@ export default function Home(){
   <section className="new-hero">
    <div className="hero-meta"><span>01 — 04</span><span>UTTARA KARNATAKA<br/>INDIA · WORLDWIDE</span></div>
    <div className="hero-title"><p>WEDDING<br/>PHOTOGRAPHY</p><h1>stories<br/><i>with soul.</i></h1></div>
-   <div className="hero-media"><video autoPlay muted loop playsInline poster="/media/couple-4.jpg" preload="metadata"><source src="/media/prewedding.mp4" type="video/mp4"/></video><div className="hero-media-label">PLAYING / PRE-WEDDING REEL</div></div>
+   <div className="hero-media"><img src="/media/couple-4.jpg" alt="Wedding couple photographed by Uttara Karnataka Photography" /><div className="hero-media-label">YASH × PAVITHRA / KARNATAKA</div></div>
    <a href="#stories" className="hero-scroll">SCROLL <ArrowDownRight size={18}/></a>
   </section>
 
