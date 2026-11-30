@@ -2,33 +2,52 @@
 
 import {FormEvent, useState} from 'react'
 import Link from 'next/link'
-import {ArrowUpRight, Instagram, MessageCircle} from 'lucide-react'
+import {ArrowUpRight} from 'lucide-react'
 
 const photos = Array.from({length:9},(_,i)=>`/media/editorial-${i+1}.jpg`)
 const wedding = Array.from({length:5},(_,i)=>`/media/couple-${i+1}.jpg`)
 
-export default function Home(){
-  const [sent,setSent]=useState(false)
+const films = [
+  {poster:'/media/couple-2.jpg',src:'/media/ceremony.mp4',label:'THE CEREMONY'},
+  {poster:'/media/editorial-4.jpg',src:'/media/couple.mp4',label:'THE BRIDE'},
+  {poster:'/media/couple-4.jpg',src:'/media/heritage.mp4',label:'AFTER DARK'},
+]
 
-  function submit(e:FormEvent<HTMLFormElement>){
+export default function Home(){
+  const [status,setStatus]=useState<'idle'|'sending'|'sent'|'error'>('idle')
+
+  async function submit(e:FormEvent<HTMLFormElement>){
     e.preventDefault()
-    const data=new FormData(e.currentTarget)
-    const text=[
-      'Hi Uttara Karnataka Photography! I\'d like to enquire about a shoot.',
-      `Name: ${data.get('name')}`,
-      `Date: ${data.get('date')}`,
-      `Event: ${data.get('event')}`,
-      `Location: ${data.get('location')}`,
-      `Tell us more: ${data.get('message')}`,
-    ].join('\\n')
-    window.open(`https://wa.me/918660883238?text=${encodeURIComponent(text)}`,'_blank','noopener,noreferrer')
-    setSent(true)
+    setStatus('sending')
+    const form=e.currentTarget
+    const data=new FormData(form)
+
+    try{
+      const response=await fetch('/api/enquiry',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({
+          name:data.get('name'),
+          email:data.get('email'),
+          date:data.get('date'),
+          event:data.get('event'),
+          location:data.get('location'),
+          message:data.get('message'),
+          website:data.get('website'),
+        }),
+      })
+      if(!response.ok) throw new Error('Submission failed')
+      form.reset()
+      setStatus('sent')
+    }catch{
+      setStatus('error')
+    }
   }
 
   return <main className="reference-site">
     <header className="ref-nav">
       <Link href="/" className="ref-logo">UK <small>PHOTO</small></Link>
-      <nav><a href="#stories">WEDDINGS</a><a href="#films">PORTRAITS</a><a href="#films">FILMS</a></nav>
+      <nav><a href="#stories">WEDDINGS</a><a href="#stories">PORTRAITS</a><a href="#films">FILMS</a></nav>
       <a href="#contact" className="ref-enquire">ENQUIRE ↗</a>
     </header>
 
@@ -45,14 +64,19 @@ export default function Home(){
     </section>
 
     <section className="ref-intro">
-      <div className="ref-intro-image"><img src="/media/editorial-5.jpg" alt="Wedding portrait"/></div>
+      <div className="ref-intro-image"><img src="/media/couple-1.jpg" alt="Wedding portrait"/></div>
       <div className="ref-intro-copy"><span>FROM THE FIRST GLANCE</span><h2>From the first glance to the final frame, every story is built from little things.</h2></div>
     </section>
 
     <section id="films" className="ref-films">
       <div className="ref-films-head"><span>02 / FILMS</span><h2>Films, <i>in motion.</i></h2><p>Moving images for the moments that deserve more than a still.</p></div>
       <div className="film-cards">
-        {[['/media/couple-2.jpg','THE CEREMONY'],['/media/editorial-4.jpg','THE BRIDE'],['/media/couple-4.jpg','AFTER DARK']].map(([src,label],i)=><article key={src} className={`film-card fc-${i+1}`}><img src={src} alt={label}/><div className="film-shade"/><span>0{i+1}</span><strong>{label}</strong><em>UK PHOTOGRAPHY AND FILMS</em></article>)}
+        {films.map((film,i)=><article key={film.label} className={`film-card fc-${i+1}`} data-video={film.src}>
+          <img src={film.poster} alt={film.label}/>
+          <video className="film-video" muted loop playsInline preload="metadata" poster={film.poster} aria-hidden="true"/>
+          <div className="film-shade"/>
+          <span>0{i+1}</span><strong>{film.label}</strong><em>UK PHOTOGRAPHY AND FILMS</em>
+        </article>)}
       </div>
     </section>
 
@@ -73,12 +97,15 @@ export default function Home(){
       <div className="ref-contact-head"><span>05 / LET'S MAKE SOMETHING</span><h2>Tell us about<br/><i>your day.</i></h2></div>
       <form onSubmit={submit} className="ref-form">
         <label>YOUR NAME<input name="name" required placeholder="Your name"/></label>
+        <label>EMAIL<input name="email" type="email" required placeholder="you@example.com"/></label>
         <label>DATE<input name="date" type="date"/></label>
         <label>EVENT<select name="event" defaultValue=""><option value="" disabled>Select one</option><option>Wedding</option><option>Pre-wedding</option><option>Portrait</option><option>Other</option></select></label>
         <label>LOCATION<input name="location" placeholder="City / venue"/></label>
         <label className="form-wide">TELL US A LITTLE MORE<textarea name="message" rows={4} placeholder="What are you planning?"/></label>
-        <button type="submit">SEND ENQUIRY <ArrowUpRight size={15}/></button>
-        {sent && <small className="sent-note">Opening WhatsApp with your enquiry…</small>}
+        <label className="form-trap" aria-hidden="true">WEBSITE<input name="website" tabIndex={-1} autoComplete="off"/></label>
+        <button type="submit" disabled={status==='sending'}>{status==='sending'?'SENDING…':'SEND ENQUIRY'} <ArrowUpRight size={15}/></button>
+        {status==='sent' && <small className="sent-note success">Thanks — your enquiry has been sent.</small>}
+        {status==='error' && <small className="sent-note error">Something went wrong. Please try again or contact us directly.</small>}
       </form>
     </section>
 
