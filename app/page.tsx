@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import {ArrowDownRight,ArrowUpRight,Instagram,MessageCircle,Phone} from 'lucide-react'
 import {couple,editorial} from '@/data/site'
+import ArchiveHero from '@/components/ArchiveHero'
 import {INSTAGRAM,CONTACT_PHONE} from '@/lib/constants'
 
 const wa=`https://wa.me/${CONTACT_PHONE}?text=${encodeURIComponent("Hi Uttara Karnataka Photography! I'd like to enquire about a shoot.")}`
@@ -23,12 +24,7 @@ export default function Home(){
    <a className="nav-book" href={wa} target="_blank" rel="noreferrer">BOOK A DATE <ArrowUpRight size={14}/></a>
   </header>
 
-  <section className="new-hero">
-   <div className="hero-meta"><span>01 — 04</span><span>UTTARA KARNATAKA<br/>INDIA · WORLDWIDE</span></div>
-   <div className="hero-title"><p>WEDDING<br/>PHOTOGRAPHY</p><h1>stories<br/><i>with soul.</i></h1></div>
-   <div className="hero-media"><img src="/media/couple-4.jpg" alt="Couple photographed outdoors by Uttara Karnataka Photography" /><div className="hero-media-label">YASH × PAVITHRA / KARNATAKA</div></div>
-   <a href="#stories" className="hero-scroll">SCROLL <ArrowDownRight size={18}/></a>
-  </section>
+  <ArchiveHero />
 
   <div className="ticker"><div>WEDDINGS · PRE-WEDDINGS · PORTRAITS · KARNATAKA · INDIA · WORLDWIDE ·</div><div>WEDDINGS · PRE-WEDDINGS · PORTRAITS · KARNATAKA · INDIA · WORLDWIDE ·</div></div>
 
