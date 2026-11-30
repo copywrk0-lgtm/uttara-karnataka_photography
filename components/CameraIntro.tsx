@@ -4,11 +4,12 @@ import { useEffect } from 'react';
 import styles from './CameraIntro.module.css';
 
 type CameraIntroProps = {
-  onDone: () => void;
+  onDone?: () => void;
 };
 
 export default function CameraIntro({ onDone }: CameraIntroProps) {
   useEffect(() => {
+    if (!onDone) return;
     const timer = window.setTimeout(onDone, 2150);
     return () => window.clearTimeout(timer);
   }, [onDone]);
