@@ -1,6 +1,6 @@
 'use client'
 
-import {FormEvent, useState} from 'react'
+import {FormEvent, useEffect, useState} from 'react'
 import Link from 'next/link'
 import {ArrowUpRight} from 'lucide-react'
 
@@ -15,6 +15,43 @@ const films = [
 
 export default function Home(){
   const [status,setStatus]=useState<'idle'|'sending'|'sent'|'error'>('idle')
+
+  useEffect(()=>{
+    const cards=Array.from(document.querySelectorAll<HTMLElement>('.film-card'))
+    const cleanups=cards.map(card=>{
+      const video=card.querySelector<HTMLVideoElement>('.film-video')
+      const src=card.dataset.video
+      if(!video || !src) return ()=>{}
+      let active=false
+      const enter=async()=>{
+        if(!video.src) video.src=src
+        active=true
+        card.classList.add('is-playing')
+        try{
+          video.currentTime=0
+          await video.play()
+        }catch{
+          card.classList.remove('is-playing')
+        }
+      }
+      const leave=()=>{
+        active=false
+        video.pause()
+        video.currentTime=0
+        card.classList.remove('is-playing')
+      }
+      const touch=()=>{ if(active) leave(); else enter() }
+      card.addEventListener('mouseenter',enter)
+      card.addEventListener('mouseleave',leave)
+      card.addEventListener('touchstart',touch,{passive:true})
+      return()=>{
+        card.removeEventListener('mouseenter',enter)
+        card.removeEventListener('mouseleave',leave)
+        card.removeEventListener('touchstart',touch)
+      }
+    })
+    return()=>cleanups.forEach(fn=>fn())
+  },[])
 
   async function submit(e:FormEvent<HTMLFormElement>){
     e.preventDefault()
