@@ -1,72 +1,87 @@
-import Link from 'next/link'
-import {ArrowDownRight,ArrowUpRight,Instagram,MessageCircle,Phone} from 'lucide-react'
-import {couple,editorial} from '@/data/site'
-import ArchiveHero from '@/components/ArchiveHero'
-import {INSTAGRAM,CONTACT_PHONE} from '@/lib/constants'
+'use client'
 
-const wa=`https://wa.me/${CONTACT_PHONE}?text=${encodeURIComponent("Hi Uttara Karnataka Photography! I'd like to enquire about a shoot.")}`
+import {FormEvent, useState} from 'react'
+import Link from 'next/link'
+import {ArrowUpRight, Instagram, MessageCircle} from 'lucide-react'
+
+const photos = Array.from({length:9},(_,i)=>`/media/editorial-${i+1}.jpg`)
+const wedding = Array.from({length:5},(_,i)=>`/media/couple-${i+1}.jpg`)
 
 export default function Home(){
- return <main className="new-site">
-  <header className="new-nav">
-   <Link href="/" className="new-logo">UKP<span>®</span></Link>
-   <nav><a href="#stories">Stories</a><a href="#approach">Approach</a><a href="#portraits">Portraits</a><a href="#contact">Enquire</a></nav>
-   <details className="mobile-menu">
-    <summary aria-label="Open navigation">MENU</summary>
-    <div className="mobile-menu-panel">
-      <a href="#stories">Stories <ArrowUpRight size={14}/></a>
-      <a href="#approach">Approach <ArrowUpRight size={14}/></a>
-      <a href="#portraits">Portraits <ArrowUpRight size={14}/></a>
-      <a href="#contact">Enquire <ArrowUpRight size={14}/></a>
-      <a href={wa} target="_blank" rel="noreferrer">WhatsApp <MessageCircle size={14}/></a>
-    </div>
-   </details>
-   <a className="nav-book" href={wa} target="_blank" rel="noreferrer">BOOK A DATE <ArrowUpRight size={14}/></a>
-  </header>
+  const [sent,setSent]=useState(false)
 
-  <ArchiveHero />
+  function submit(e:FormEvent<HTMLFormElement>){
+    e.preventDefault()
+    const data=new FormData(e.currentTarget)
+    const text=[
+      'Hi Uttara Karnataka Photography! I\'d like to enquire about a shoot.',
+      `Name: ${data.get('name')}`,
+      `Date: ${data.get('date')}`,
+      `Event: ${data.get('event')}`,
+      `Location: ${data.get('location')}`,
+      `Tell us more: ${data.get('message')}`,
+    ].join('\\n')
+    window.open(`https://wa.me/918660883238?text=${encodeURIComponent(text)}`,'_blank','noopener,noreferrer')
+    setSent(true)
+  }
 
-  <div className="ticker"><div>WEDDINGS · PRE-WEDDINGS · PORTRAITS · KARNATAKA · INDIA · WORLDWIDE ·</div><div>WEDDINGS · PRE-WEDDINGS · PORTRAITS · KARNATAKA · INDIA · WORLDWIDE ·</div></div>
+  return <main className="reference-site">
+    <header className="ref-nav">
+      <Link href="/" className="ref-logo">UK <small>PHOTO</small></Link>
+      <nav><a href="#stories">WEDDINGS</a><a href="#films">PORTRAITS</a><a href="#films">FILMS</a></nav>
+      <a href="#contact" className="ref-enquire">ENQUIRE ↗</a>
+    </header>
 
-  <section id="stories" className="feature-story">
-   <div className="section-index">02 / FEATURED STORY</div>
-   <div className="feature-intro"><h2>Yash <i>×</i><br/>Pavithra</h2><p>A wedding story built from the moments nobody plans. The glances, the noise, the quiet, the people.</p><Link href="/stories/yash-pavithra">VIEW FULL STORY <ArrowUpRight size={16}/></Link></div>
-   <div className="feature-images"><img className="fi-main" src={couple[0].src} alt="Yash and Pavithra wedding portrait"/><img className="fi-small" src={couple[3].src} alt="Yash and Pavithra candid wedding moment"/></div>
-   <div className="feature-caption">YASH × PAVITHRA / KARNATAKA / WEDDING</div>
-  </section>
+    <section className="ref-hero">
+      <div className="ref-hero-copy">
+        <span>01 / THE ARCHIVE</span>
+        <h1>Weddings</h1>
+        <p>Stories gathered in light, movement and memory.</p>
+      </div>
+      <div className="ref-prints">
+        {wedding.concat(photos.slice(0,4)).map((src,i)=><button key={src} className={`ref-print rp-${i+1}`}><img src={src} alt="Wedding story frame"/><b>{String(i+1).padStart(2,'0')}</b></button>)}
+      </div>
+      <div className="ref-bottom"><span>MOVE THROUGH THE ARCHIVE</span><span>30 FRAMES</span></div>
+    </section>
 
-  <section id="approach" className="manifest-new">
-   <div className="section-index">03 / OUR APPROACH</div>
-   <div className="manifest-copy"><p>Less posing.<br/><i>More living.</i></p><div><p>We photograph people as they actually are — not a collection of perfect poses. The result is a gallery that feels like your day, not somebody else's.</p><a href="#contact">WHY THIS MATTERS <ArrowUpRight size={15}/></a></div></div>
-  </section>
+    <section className="ref-intro">
+      <div className="ref-intro-image"><img src="/media/editorial-5.jpg" alt="Wedding portrait"/></div>
+      <div className="ref-intro-copy"><span>FROM THE FIRST GLANCE</span><h2>From the first glance to the final frame, every story is built from little things.</h2></div>
+    </section>
 
-  <section id="portraits" className="portrait-new">
-   <div className="section-index">04 / PORTRAITS</div>
-   <div className="portrait-head"><h2>PEOPLE<br/><i>in frame.</i></h2><div className="portrait-note"><p>Seven frames. One story. A quiet portrait series built around light, texture, movement and the people inside the moment.</p><span>PORTRAIT SERIES / 01—07</span></div></div>
-   <div className="masonry portrait-gallery">{editorial.slice(0,7).map((x,i)=><figure key={x.src} className={`masonry-${i+1}`}><div className="portrait-image-wrap"><img src={x.src} alt={x.alt}/><span className="portrait-number">0{i+1}</span></div><figcaption>{['THE ARRIVAL','A QUIET FRAME','BETWEEN MOMENTS','COLOUR / LIGHT','THE DETAIL','AFTER THE CEREMONY','STAY A LITTLE LONGER'][i]}</figcaption></figure>)}</div>
-  </section>
+    <section id="films" className="ref-films">
+      <div className="ref-films-head"><span>02 / FILMS</span><h2>Films, <i>in motion.</i></h2><p>Moving images for the moments that deserve more than a still.</p></div>
+      <div className="film-cards">
+        {[['/media/couple-2.jpg','THE CEREMONY'],['/media/editorial-4.jpg','THE BRIDE'],['/media/couple-4.jpg','AFTER DARK']].map(([src,label],i)=><article key={src} className={`film-card fc-${i+1}`}><img src={src} alt={label}/><div className="film-shade"/><span>0{i+1}</span><strong>{label}</strong><em>UK PHOTOGRAPHY AND FILMS</em></article>)}
+      </div>
+    </section>
 
-  <section className="film-new photo-motion">
-   <div className="film-copy"><div className="section-index">05 / MOMENTS IN FRAME</div><h2>YOUR DAY,<br/><i>held still.</i></h2><p>Every celebration has a rhythm. We build the story from photographs that let you feel it again.</p><a href="/work">EXPLORE THE ARCHIVE <ArrowUpRight size={16}/></a></div>
-   <div className="film-frame"><img src="/media/couple-5.jpg" alt="Candid wedding moment captured in Karnataka"/><span>UKP / WEDDING STORY</span></div>
-  </section>
+    <section id="stories" className="ref-collage">
+      <div className="ref-collage-head"><span>03 / THE DETAILS</span><h2>Every frame<br/><i>holds a feeling.</i></h2></div>
+      <div className="collage-grid">
+        {photos.map((src,i)=><figure key={src} className={`cg-${i+1}`}><img src={src} alt="Editorial wedding photograph"/><figcaption>0{i+1} / STORY FRAME</figcaption></figure>)}
+      </div>
+    </section>
 
-  <section className="services-new">
-   <div className="section-index">06 / WHAT WE DO</div>
-   <div className="services-title"><h2>THE<br/><i>experience.</i></h2><p>From the first conversation to the final gallery, everything is built around your story.</p></div>
-   <div className="service-lines"><div><b>01</b><h3>Weddings</h3><span>FULL DAY / INTIMATE / DESTINATION</span></div><div><b>02</b><h3>Pre-Weddings</h3><span>EDITORIAL / NATURAL / STORY-LED</span></div><div><b>03</b><h3>Portraits</h3><span>COUPLES / FAMILIES / EDITORIAL</span></div></div>
-  </section>
+    <section className="ref-statement">
+      <span>04 / THE WAY WE SEE IT</span>
+      <h2>For the moments<br/>you’ll remember<br/><i>without trying.</i></h2>
+      <p>Uttara Karnataka Photography documents weddings and portraits with a quiet, cinematic eye. Based in Karnataka · Available for stories across India.</p>
+    </section>
 
-  <section className="about-new">
-   <div className="about-image"><img src="/media/logo.jpg" alt="Uttara Karnataka Photography"/></div>
-   <div><div className="section-index">07 / ABOUT UKP</div><h2>NOT A STUDIO.<br/><i>A STORYTELLER.</i></h2><p>Uttara Karnataka Photography is about honest frames, warm people and the details that make a celebration yours. Based in Karnataka and available wherever the story takes us.</p><div className="about-facts"><span><b>3.9K+</b>INSTAGRAM COMMUNITY</span><span><b>384+</b>STORIES SHARED</span></div></div>
-  </section>
+    <section id="contact" className="ref-contact">
+      <div className="ref-contact-head"><span>05 / LET'S MAKE SOMETHING</span><h2>Tell us about<br/><i>your day.</i></h2></div>
+      <form onSubmit={submit} className="ref-form">
+        <label>YOUR NAME<input name="name" required placeholder="Your name"/></label>
+        <label>DATE<input name="date" type="date"/></label>
+        <label>EVENT<select name="event" defaultValue=""><option value="" disabled>Select one</option><option>Wedding</option><option>Pre-wedding</option><option>Portrait</option><option>Other</option></select></label>
+        <label>LOCATION<input name="location" placeholder="City / venue"/></label>
+        <label className="form-wide">TELL US A LITTLE MORE<textarea name="message" rows={4} placeholder="What are you planning?"/></label>
+        <button type="submit">SEND ENQUIRY <ArrowUpRight size={15}/></button>
+        {sent && <small className="sent-note">Opening WhatsApp with your enquiry…</small>}
+      </form>
+    </section>
 
-  <section id="contact" className="contact-new">
-   <div className="section-index">08 / LET'S MAKE SOMETHING</div>
-   <div className="contact-grid"><div><h2>Have a date<br/><i>in mind?</i></h2><p>Tell us what you're planning. We'll take it from there.</p></div><div className="contact-actions"><a className="big-contact" href={wa} target="_blank" rel="noreferrer"><span>START ON WHATSAPP</span><MessageCircle size={26}/></a><a href={`tel:+${CONTACT_PHONE}`}><Phone size={15}/> +91 86608 83238</a><a href={INSTAGRAM} target="_blank" rel="noreferrer"><Instagram size={15}/> INSTAGRAM</a></div></div>
-  </section>
-
-  <footer className="new-footer"><div className="footer-brand">UKP<small>UTTARA KARNATAKA PHOTOGRAPHY</small></div><div>WEDDINGS · PRE-WEDDINGS · PORTRAITS</div><div>© {new Date().getFullYear()} / KARNATAKA, INDIA</div></footer>
- </main>
+    <footer className="ref-footer"><span>UK PHOTO</span><span>WEDDINGS · PORTRAITS · FILMS</span><span>© {new Date().getFullYear()} UK PHOTO</span></footer>
+  </main>
 }
