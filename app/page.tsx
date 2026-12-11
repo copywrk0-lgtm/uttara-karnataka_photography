@@ -55,30 +55,20 @@ export default function Home(){
 
   async function submit(e:FormEvent<HTMLFormElement>){
     e.preventDefault()
-    setStatus('sending')
     const form=e.currentTarget
     const data=new FormData(form)
-
-    try{
-      const response=await fetch('/api/enquiry',{
-        method:'POST',
-        headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({
-          name:data.get('name'),
-          email:data.get('email'),
-          date:data.get('date'),
-          event:data.get('event'),
-          location:data.get('location'),
-          message:data.get('message'),
-          website:data.get('website'),
-        }),
-      })
-      if(!response.ok) throw new Error('Submission failed')
-      form.reset()
-      setStatus('sent')
-    }catch{
-      setStatus('error')
-    }
+    const fields=[
+      "Hello, I'd like to enquire about photography / films.",
+      `Name: ${data.get('name')}`,
+      `Email: ${data.get('email')}`,
+      `Date: ${data.get('date') || 'Not decided yet'}`,
+      `Event: ${data.get('event')}`,
+      `Location: ${data.get('location') || 'Not specified'}`,
+      `Details: ${data.get('message') || 'Please share more details.'}`,
+    ]
+    window.open('https://wa.me/919711170297?text='+encodeURIComponent(fields.join('\n')),'_blank','noopener')
+    form.reset()
+    setStatus('sent')
   }
 
   return <main className="reference-site">
@@ -142,7 +132,7 @@ export default function Home(){
         <label className="form-trap" aria-hidden="true">WEBSITE<input name="website" tabIndex={-1} autoComplete="off"/></label>
         <button type="submit" disabled={status==='sending'}>{status==='sending'?'SENDING…':'SEND ENQUIRY'} <ArrowUpRight size={15}/></button>
         {status==='sent' && <small className="sent-note success">Thanks — your enquiry has been sent.</small>}
-        {status==='error' && <small className="sent-note error">Something went wrong. Please try again or contact us directly.</small>}
+        {status==='error' && <small className="sent-note error">WhatsApp opened with your enquiry ready to send.</small>}
       </form>
     </section>
 
